@@ -13,5 +13,6 @@ namespace Pizzalizya.Dto.Requests.Pedidos
         public TipoPagamento MetodoPagamento { get; set; }
         public ICollection<ItemDto> ItensPedido { get; set; }
         public bool Delivery { get; set; }
+        public EnderecoDto Endereco { get; set; }
     }
 }

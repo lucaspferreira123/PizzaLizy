@@ -30,7 +30,7 @@ namespace Pizzalizya.Repositories
             if (idEmpresa == Guid.Empty)
                 return new List<PedidoDto>();
 
-            var pedidos = await _context.Pedidos.Where(p => p.IdEmpresa == idEmpresa).Include(p => p.Cliente).Include(p => p.ItensPedido)
+            var pedidos = await _context.Pedidos.Where(p => p.IdEmpresa == idEmpresa).Include(p => p.Cliente).Include(p => p.ItensPedido).Include(p => p.Endereco)
                 .Select(p => new PedidoDto
                 {
                     IdExterno = p.IdExterno,
@@ -51,6 +51,14 @@ namespace Pizzalizya.Repositories
                         ValorUnitario = p.ValorUnitario
                     }).ToList() ?? new List<ItemDto>(),
                     Delivery = p.Delivery,
+                    Endereco = new EnderecoDto
+                     {
+                         IdExterno = p.Endereco.IdExterno,
+                         Rua = p.Endereco.Rua,
+                         Bairo = p.Endereco.Bairo,
+                         Cidade = p.Endereco.Cidade,
+                         Numero = p.Endereco.Numero,
+                     },
                 }).ToListAsync();
 
             return pedidos;

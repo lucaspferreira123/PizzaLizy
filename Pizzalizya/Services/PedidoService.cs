@@ -25,7 +25,8 @@ namespace Pizzalizya.Services
                                             request.ItensPedido, 
                                             request.ValorPedido, 
                                             request.MetodoPagamento,
-                                            request.Delivery); 
+                                            request.Delivery,
+                                            request.Endereco); 
 
             var result = await _pedidoRepository.CriarPedidoAsync(pedido); 
 
